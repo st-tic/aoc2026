@@ -7,7 +7,7 @@ char *f2mem (char* path) {
 	fp = fopen(path, "r");
 
 	if (fp == NULL) {
-		printf("Could not open file '%s'\n", path);
+		printf("Could not open file '%s'!\n", path);
 		return NULL;
 	}
 
@@ -19,13 +19,17 @@ char *f2mem (char* path) {
 	//printf("Allocating %zu bytes of memory\n", (fsize + 1) * sizeof(char));
 	char *buf = malloc((fsize + 1) * sizeof(char));
 	if (buf == NULL) {
-		printf("Could not allocate %zu bytes\n", (fsize + 1) * sizeof(char));
+		printf("Could not allocate %zu bytes!\n", (fsize + 1) * sizeof(char));
 		return NULL;
 	}
 
 	size_t ret = fread(buf, sizeof(char), fsize, fp);
 	//printf("Read %zu bytes!\n", ret);
-	
+	if(ret != fsize) {
+		printf("Read %zu of %zu bytes!\n",ret,fsize);
+		return NULL;
+	}
+
 	*(&buf + 63) = "\0";
 
 	return buf;
