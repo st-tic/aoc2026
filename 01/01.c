@@ -43,7 +43,7 @@ int main(int argc, char *argv[]) {
 	struct ListItem *currItem;
 	currItem = rootItem;
 	do {
-		printf("ID: %d, count: %d\n", currItem->ID, (currItem->count + 1));
+		printf("ID: %d, count: %d\n", currItem->ID, (currItem->count));
 		currItem = currItem->NextItem;
 	} while (currItem->NextItem != NULL);
 }
