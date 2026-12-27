@@ -13,10 +13,10 @@ char *f2mem (char* path) {
 
 	fseek(fp, 0, SEEK_END);
 	size_t fsize = ftell(fp);
-	printf("File Size: %zu bytes\n", fsize);
+	//printf("File Size: %zu bytes\n", fsize);
 	rewind(fp);
 
-	printf("Allocating %zu bytes of memory\n", (fsize + 1) * sizeof(char));
+	//printf("Allocating %zu bytes of memory\n", (fsize + 1) * sizeof(char));
 	char *buf = malloc((fsize + 1) * sizeof(char));
 	if (buf == NULL) {
 		printf("Could not allocate %zu bytes\n", (fsize + 1) * sizeof(char));
@@ -24,7 +24,7 @@ char *f2mem (char* path) {
 	}
 
 	size_t ret = fread(buf, sizeof(char), fsize, fp);
-	printf("Read %zu bytes!\n", ret);
+	//printf("Read %zu bytes!\n", ret);
 	
 	*(&buf + 63) = "\0";
 
