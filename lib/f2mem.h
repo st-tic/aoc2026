@@ -31,7 +31,8 @@ char *f2mem (char* path) {
 	}
 
 	*(&buf + 63) = "\0";
-
+	
+	fclose(fp);
 	return buf;
 
 }
