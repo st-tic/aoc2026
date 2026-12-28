@@ -1,4 +1,4 @@
-!/bin/bash
+#!/bin/bash
 
 echo "Building 01..."
 gcc -g -Wall 01/01.c -o 01/01
